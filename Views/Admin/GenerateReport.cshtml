@@ -1,0 +1,161 @@
+﻿@model IEnumerable<CourierTrackingSystem.ViewModels.ParcelReportViewModel>
+
+@{
+    ViewData["Title"] = "📊 Parcel Reports";
+    var totalParcels = ViewBag.TotalParcels;
+    var delivered = ViewBag.Delivered;
+    var inTransit = ViewBag.InTransit;
+    var pending = ViewBag.Pending;
+    var generatedAt = DateTime.Now.ToString("f");
+}
+
+<div class="container mt-5">
+
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary mb-0">
+                <i class="bi bi-bar-chart-line-fill"></i> Parcel Status Report
+            </h2>
+            <small class="text-muted">Generated on: @generatedAt</small>
+        </div>
+        <div>
+            <a href="/Admin/Index" class="btn btn-outline-secondary me-2">
+                <i class="bi bi-arrow-left-circle"></i> Back to Dashboard
+            </a>
+
+            <!-- 🌟 Blue gradient button -->
+            <a href="/Admin/GenerateReportPdf"
+               class="btn text-white"
+               style="background: linear-gradient(90deg, #0d6efd, #0a58ca); border: none;">
+                <i class="bi bi-file-earmark-pdf"></i> Download PDF Report
+            </a>
+        </div>
+    </div>
+
+    <!-- Summary Cards Section -->
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-white"
+                 style="background: linear-gradient(135deg, #6c757d, #495057);">
+                <div class="card-body text-center">
+                    <h5>Total Parcels</h5>
+                    <h3 class="fw-bold">@totalParcels</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-white"
+                 style="background: linear-gradient(135deg, #198754, #157347);">
+                <div class="card-body text-center">
+                    <h5>Delivered</h5>
+                    <h3 class="fw-bold">@delivered</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-white"
+                 style="background: linear-gradient(135deg, #0d6efd, #0a58ca);">
+                <div class="card-body text-center">
+                    <h5>In Transit</h5>
+                    <h3 class="fw-bold">@inTransit</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-white"
+                 style="background: linear-gradient(135deg, #6f42c1, #5a32a3);">
+                <div class="card-body text-center">
+                    <h5>Out for Delivery</h5>
+                    <h3 class="fw-bold">@ViewBag.OutForDelivery</h3>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-white"
+                 style="background: linear-gradient(135deg, #ffc107, #e0a800);">
+                <div class="card-body text-center">
+                    <h5>Pending</h5>
+                    <h3 class="fw-bold">@pending</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Section -->
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">📊 Parcel Distribution</h5>
+        </div>
+        <div class="card-body text-center">
+            <canvas id="parcelChart" style="max-width: 400px; height: 300px; margin: 0 auto;"></canvas>
+        </div>
+    </div>
+
+    <!-- Chart.js Script -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('parcelChart').getContext('2d');
+        const parcelChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Delivered', 'In Transit', 'Out for Delivery', 'Pending'],
+                datasets: [{
+                    label: 'Parcel Distribution',
+                    data: [
+                        @ViewBag.Delivered,
+                        @ViewBag.InTransit,
+                        @ViewBag.OutForDelivery, // NEW
+                        @ViewBag.Pending
+                    ],
+                    backgroundColor: [
+                    '#157347', // Delivered - green
+                    '#0d6efd', // In Transit - blue
+                    '#6f42c1', // Out for Delivery - purple
+                    '#ffc107'  // Pending Pickup - yellow
+                ], // add color for Out for Delivery
+                    borderWidth: 1,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        align: 'center',
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            boxWidth: 20,
+                            padding: 15,
+                            font: {
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            color: '#333'
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Parcel Distribution Overview',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        },
+                        color: '#212529'
+                    }
+                },
+                layout: {
+                    padding: 10
+                }
+            }
+        });
+    </script>
+
+
+</div>

@@ -1,0 +1,124 @@
+﻿@model CourierTrackingSystem.ViewModels.SendParcelViewModel
+
+@{
+    ViewData["Title"] = "Add New Parcel";
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        Please correct the errors below and try again.
+    </div>
+}
+
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded-4 border-0">
+        <div class="card-body">
+
+            <a href="@Url.Action("Index", "Staff")" class="btn btn-outline-secondary btn-sm mb-3">
+                ← Back to Dashboard
+            </a>
+
+            <h2 class="text-center mb-4 fw-bold text-primary">
+                📦 Add New Parcel (Staff)
+            </h2>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    @TempData["Success"]
+                </div>
+            }
+
+            <form asp-action="AddParcel" method="post">
+                <div class="row g-3">
+
+                    <!-- Sender -->
+                    <div class="col-12">
+                        <h5 class="border-bottom pb-2 text-secondary">Sender Information</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Sender Name *</label>
+                        <input asp-for="SenderName" class="form-control" required />
+                        <span asp-validation-for="SenderName" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Sender Email *</label>
+                        <input asp-for="SenderEmail" type="email" class="form-control" required />
+                        <span asp-validation-for="SenderEmail" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Sender Address *</label>
+                        <textarea asp-for="SenderAddress" class="form-control" rows="3" required></textarea>
+                        <span asp-validation-for="SenderAddress" class="text-danger"></span>
+
+                    </div>
+
+                    <!-- Receiver -->
+                    <div class="col-12 mt-3">
+                        <h5 class="border-bottom pb-2 text-secondary">Receiver Information</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Receiver Name *</label>
+                        <input asp-for="ReceiverName" class="form-control" required />
+                        <span asp-validation-for="ReceiverName" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Receiver Email *</label>
+                        <input asp-for="ReceiverEmail" type="email" class="form-control" required />
+                        <span asp-validation-for="ReceiverEmail" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Receiver Address *</label>
+                        <textarea asp-for="ReceiverAddress" class="form-control" rows="3" required></textarea>
+                        <span asp-validation-for="ReceiverAddress" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Receiver City *</label>
+                        <input asp-for="ReceiverCity" class="form-control" required />
+                        <span asp-validation-for="ReceiverCity" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Receiver Phone *</label>
+                        <input asp-for="ReceiverPhone" class="form-control" required />
+                        <span asp-validation-for="ReceiverPhone" class="text-danger"></span>
+
+                    </div>
+
+                    <!-- Parcel -->
+                    <div class="col-12 mt-3">
+                        <h5 class="border-bottom pb-2 text-secondary">Parcel Details</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Weight (kg) *</label>
+                        <input asp-for="Weight" type="number" step="0.1" min="0.1" class="form-control" required />
+                        <span asp-validation-for="Weight" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label>Description *</label>
+                        <input asp-for="Description" class="form-control" required />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-12 text-center mt-4">
+                        <button class="btn btn-primary px-4 py-2 rounded-pill">Add Parcel</button>
+                    </div>
+                </div>
+
+                @section Scripts {
+                    <partial name="_ValidationScriptsPartial" />
+                }
+            </form>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,112 @@
+﻿@{
+    ViewData["Title"] = "CourierTrack - Fast, Reliable, Secure";
+    var userRole = Context.Session.GetString("UserRole"); // null if not logged in
+}
+<style>
+    /* Make the main site navbar sticky */
+    .main-sticky-nav {
+        position: sticky;
+        top: 0;
+        z-index: 1050;
+    }
+
+    /* Ensure page navbar is NOT sticky */
+    .page-nav {
+        position: relative !important;
+        top: unset !important;
+        z-index: 1;
+    }
+
+    /* Add margin so content does not hide behind the global sticky nav */
+    body {
+        scroll-padding-top: 70px; /* bootstrap default navbar height */
+    }
+</style>
+
+
+
+<!-- 🌐 Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm page-nav">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">ParcelTracker</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Home/TrackParcel">Track My Parcel</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="@(userRole != null ? "/Customer/SendParcel" : "/Account/Login")">
+                        Send Parcel
+                    </a>
+                </li>
+                <li class="nav-item">
+                    @if (!string.IsNullOrEmpty(userRole))
+                    {
+                        <a class="nav-link" href="/Account/Logout">Logout</a>
+                    }
+                    else
+                    {
+                        <a class="nav-link" href="/Account/Login">Login</a>
+                    }
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 💎 Hero Section -->
+<section class="text-center text-white d-flex align-items-center justify-content-center"
+         style="min-height: 80vh; background: linear-gradient(135deg, #007bff, #00c6ff);">
+    <div>
+        <h1 class="display-4 fw-bold">Fast. Reliable. Secure.</h1>
+        <p class="lead mb-4">Track, send, and manage your parcels easily with ParcelTracker.</p>
+
+        <div class="d-flex justify-content-center gap-3">
+            <a href="/Home/TrackParcel" class="btn btn-light btn-lg px-4">
+                📦 Track My Parcel
+            </a>
+            <a class="btn btn-outline-light btn-lg px-4"
+               href="@(userRole != null ? "/Customer/SendParcel" : "/Account/Login")">
+                🚀 Send a Parcel
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ⚙️ How It Works Section -->
+<section class="container text-center my-5">
+    <h2 class="fw-bold mb-4 text-primary">How It Works</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="display-4 text-primary mb-3">📝</div>
+                    <h5 class="fw-bold">1. Create & Send</h5>
+                    <p class="text-muted">Log in to your account and create a parcel delivery request in minutes.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="display-4 text-primary mb-3">🚚</div>
+                    <h5 class="fw-bold">2. In Transit</h5>
+                    <p class="text-muted">We handle your parcel with care and deliver it efficiently to the destination.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="display-4 text-primary mb-3">📬</div>
+                    <h5 class="fw-bold">3. Track & Receive</h5>
+                    <p class="text-muted">Use your tracking number anytime to see your parcel’s live status.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

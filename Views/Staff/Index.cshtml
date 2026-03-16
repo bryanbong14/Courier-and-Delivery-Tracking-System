@@ -1,0 +1,92 @@
+﻿@model IEnumerable<CourierTrackingSystem.Models.Parcel>
+
+@{
+    ViewData["Title"] = "Staff Dashboard";
+}
+
+@{
+    var statuses = new List<string> { "All", "Pending Pickup", "In Transit", "Out for Delivery", "Delivered" };
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+        <i class="bi bi-check-circle"></i>
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+        <i class="bi bi-exclamation-triangle"></i>
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+
+<div class="container mt-5">
+    <h2>📦 Staff Dashboard</h2>
+    <p>Welcome! Here are all the parcels you can manage.</p>
+
+    <div class="d-flex justify-content-between mt-4 mb-3">
+        <a class="btn btn-success" href="/Staff/AddParcel">➕ Create New Parcel</a>
+    </div>
+
+    <!-- Search & Filter -->
+    <form asp-action="Index" method="get" class="row g-2 mb-4">
+        <div class="col-md-6">
+            <input type="text" name="search" value="@ViewBag.SearchTerm" 
+                   class="form-control" placeholder="Search by tracking number, sender, or receiver..." />
+        </div>
+        <div class="col-md-4">
+            <select name="statusFilter" class="form-select">
+                @foreach (var status in statuses)
+                {
+                    if (ViewBag.StatusFilter == status)
+                    {
+                        <option value="@status" selected>@status</option>
+                    }
+                    else
+                    {
+                        <option value="@status">@status</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Tracking #</th>
+                <th>Sender</th>
+                <th>Receiver</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var parcel in Model)
+            {
+                <tr>
+                    <td>@parcel.TrackingNumber</td>
+                    <td>@parcel.SenderName</td>
+                    <td>@parcel.ReceiverName</td>
+                    <td>@parcel.CurrentStatus</td>
+                    <td>@parcel.CreatedAt.ToString("g")</td>
+                    <td>
+                        <a class="btn btn-primary btn-sm" href="/Staff/UpdateStatus/@parcel.ParcelId">Update Status</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

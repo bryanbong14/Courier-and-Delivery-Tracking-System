@@ -1,0 +1,54 @@
+﻿@model CourierTrackingSystem.Models.Parcel
+
+@{
+    ViewData["Title"] = "📦 Parcel Tracking Details";
+    var updates = ViewBag.Updates as List<CourierTrackingSystem.Models.ParcelStatusUpdate>;
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h3>📦 Tracking Number: <span class="text-primary">@Model.TrackingNumber</span></h3>
+        <p><strong>Sender:</strong> @Model.SenderName</p>
+        <p><strong>Receiver:</strong> @Model.ReceiverName</p>
+        <p>
+            <strong>Current Status:</strong>
+            <span class="badge bg-info text-dark">@Model.CurrentStatus</span>
+        </p>
+        <p><strong>Created At:</strong> @Model.CreatedAt.ToString("g")</p>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">📍 Delivery Progress</h5>
+        </div>
+        <div class="card-body">
+            @if (updates != null && updates.Any())
+            {
+                <ul class="list-group">
+                    @foreach (var update in updates)
+                    {
+                        <li class="list-group-item">
+                            <strong>@update.Status</strong> - @update.Location
+                            <br />
+                            <small class="text-muted">
+                                @(update.UpdatedAt?.ToString("g") ?? "N/A")
+                                @if (!string.IsNullOrEmpty(update.Notes))
+                                {
+                                    <span> | Note: @update.Notes</span>
+                                }
+                            </small>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="text-muted">No status updates yet for this parcel.</p>
+            }
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="/Customer/MyParcels" class="btn btn-secondary">← Back to My Parcels</a>
+    </div>
+</div>

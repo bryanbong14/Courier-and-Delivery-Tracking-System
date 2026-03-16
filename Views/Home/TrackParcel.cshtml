@@ -1,0 +1,101 @@
+﻿@model CourierTrackingSystem.Models.Parcel
+@{
+    ViewData["Title"] = "Track Parcel";
+
+    double percent = 0;
+    if (Model != null)
+    {
+        string status = Model.CurrentStatus ?? "Pending Pickup";
+        int stage = 0;
+        if (status == "In Transit") stage = 1;
+        else if (status == "Out for Delivery") stage = 2;
+        else if (status == "Delivered") stage = 3;
+        percent = (stage / 3.0) * 100;
+    }
+
+    bool hasSearched = ViewBag.HasSearched ?? false;
+}
+
+<div class="container mt-5 mb-5">
+    <div class="text-center mb-4">
+        <h1 class="fw-bold text-primary">📦 Track Your Parcel</h1>
+        <p class="text-muted">Enter your tracking number to check your delivery status.</p>
+
+        <form method="get" action="/Home/TrackParcel" class="d-flex justify-content-center mt-4">
+            <div class="input-group w-50 shadow-sm">
+                <input type="text" name="trackingNumber" class="form-control form-control-lg"
+                       placeholder="Enter tracking number here" required>
+                <button class="btn btn-primary btn-lg px-4" type="submit">Track</button>
+            </div>
+        </form>
+    </div>
+
+    @if (!hasSearched)
+    {
+        <!-- Initial message (centered) -->
+        <div class="d-flex justify-content-center align-items-center" style="height: 40vh;">
+            <p class="text-muted fs-5 text-center">
+                Enter your tracking number above to check your parcel status.
+            </p>
+        </div>
+    }
+    else if (Model == null)
+    {
+        <!-- No parcel found message (centered) -->
+        <div class="d-flex justify-content-center align-items-center" style="height: 40vh;">
+            <div class="text-center">
+                <h5 class="text-danger fw-bold mb-3">
+                    ❌ No parcel found.
+                </h5>
+                <p class="text-muted fs-5">
+                    Please check your tracking number or try again.
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Parcel info card -->
+        <div class="card shadow-lg border-0 mx-auto" style="max-width: 800px;">
+            <div class="card-body p-4">
+                <h4 class="card-title mb-3 text-primary">
+                    Tracking Number: <span class="fw-bold">@Model.TrackingNumber</span>
+                </h4>
+                <h5 class="text-dark mb-3">
+                    Current Status: <span class="text-success">@Model.CurrentStatus</span>
+                </h5>
+
+                <!-- Progress bar -->
+                <div class="progress" style="height: 25px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                         role="progressbar" style="width:@percent%">
+                        @Model.CurrentStatus
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between small text-muted mt-2">
+                    <span>Pending Pickup</span>
+                    <span>In Transit</span>
+                    <span>Out for Delivery</span>
+                    <span>Delivered</span>
+                </div>
+
+                <!-- History -->
+                <h5 class="mt-4 text-secondary">📜 Delivery History</h5>
+                <ul class="list-group">
+                    @foreach (var update in Model.ParcelStatusUpdates.OrderByDescending(u => u.UpdatedAt))
+                    {
+                        <li class="list-group-item">
+                            <strong>@update.Status</strong> — @update.Location
+                            <br />
+                            <small class="text-muted">@update.UpdatedAt?.ToLocalTime().ToString("g")</small>
+                            <br />
+                            <small>@update.Notes</small>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+</div>
+
